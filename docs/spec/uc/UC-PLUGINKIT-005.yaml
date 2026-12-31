@@ -1,0 +1,18 @@
+id: UC-PLUGINKIT-005
+title: Admin Slot 仅接受预期商城来源的短期会话响应
+requirement: [REQ-PKIT-005]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - iframe 与商城页面约定精确 hostOrigin
+when:
+  - 通过 postMessage 请求 slot session 并先后收到攻击来源和合法来源响应
+then:
+  - 攻击来源响应被忽略
+  - 合法 requestId 与 origin 的响应返回短期 token
+  - 不读取或共享商城 Cookie
+tests:
+  - path: niceshoply-plugin-kit/sdk/remote-ts/slot.test.js
+    name: requestSlotSessionToken validates origin and returns token
+    type: unit
+status: passing

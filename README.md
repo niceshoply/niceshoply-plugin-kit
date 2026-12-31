@@ -1,17 +1,45 @@
 # niceshoply-plugin-kit
 
-插件开发工具链（Go CLI + Remote/Sidecar SDK + 模板）。NiceShoply 7 个独立产品仓库之一（ADR-019）。
+NiceShoply 插件开发工具链 v0.1.0：Go CLI、Remote Go/Node SDK、Sidecar Go SDK、WASM Rust 探针、五个扩展模板和本地 Mock 宿主。遵循 Plugin Manifest v1 与 ADR-013。
 
-create/dev/validate/test/package/sign/publish 与 Mock 宿主；生成物遵循 contracts/manifests 与 ADR-013。
+## 快速开始
 
-- 规划里程碑：M2（TASK-M2-03）
-- 可见性/许可：闭源（Proprietary，保留所有权利；当前不对外公开）
-- 共享资产：契约、SDK、工具与规划文档位于同工作区共享仓库 `../niceshoply-shared`（`contracts/`、`packages/`、`docs/`）
-- 当前状态：骨架仓库（代码待对应里程碑启动；见 `../niceshoply-shared/docs/04-实施与验收/01-阶段任务清单.md`）
+```powershell
+# 在 Go 1.26 环境构建
+go build ./cmd/niceshoply-plugin-kit
 
-## 目录（规划）
+niceshoply-plugin-kit create remote-notify my-notify --id com.example.notify
+niceshoply-plugin-kit validate my-notify --json
+niceshoply-plugin-kit test my-notify
+niceshoply-plugin-kit package my-notify --out dist
+niceshoply-plugin-kit keygen --out release
+niceshoply-plugin-kit sign dist/com.example.notify-1.0.0.zip --key release.key
+niceshoply-plugin-kit verify dist/com.example.notify-1.0.0.zip --pub release.pub
+niceshoply-plugin-kit publish dist/com.example.notify-1.0.0.zip --registry registry
+niceshoply-plugin-kit dev my-notify --port 8787
+```
 
-见 `../niceshoply-shared/docs/03-AI开发规格包/02-仓库地图与上下文索引.md` 对应小节。
+模板：`remote-notify`、`remote-payment`、`sidecar-payment`、`admin-slot`、`wasm-fee`。目标目录必须为空。制品签名使用 Ed25519；私钥不得提交。
+
+## Mock 宿主
+
+默认仅监听 loopback：
+
+- `POST /__mock/install`：记录 OAuth 安装 code 并返回回调 URL。
+- `POST /__mock/webhook`：发送带契约 HMAC 头的 Mock 事件；target 仅限 loopback。
+- `POST /__mock/lifecycle`：模拟启停、升级和卸载。
+- `GET /__mock/health`：健康检查。
+
+`dev --tunnel` 明确返回未实现错误（REQ-PKIT-009）。`publish` 仅操作本地目录，不执行网络发布。
+
+## 验证
+
+```powershell
+& "..\.agents\verify-go.ps1" -Repo niceshoply-plugin-kit
+node --test "sdk/remote-ts/webhook.test.js" "sdk/remote-ts/slot.test.js"
+```
+
+Rust/WASM 构建不在当前验证范围。完整规则、制品格式和限制见 `docs/spec/features/plugin-kit.md`。
 
 ## 许可证
 

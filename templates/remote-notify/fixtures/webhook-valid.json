@@ -1,0 +1,9 @@
+{
+  "secret": "whsec_local_test_key_do_not_use",
+  "timestamp": "1798761600",
+  "now": 1798761600,
+  "body": "{\"id\":\"018f4f2a-6a70-7b1c-8f6d-7a2f0d5a9c11\",\"type\":\"order.paid\"}",
+  "signature": "v1=808c51170b8766b673501eb2064fd7aab1252ffffe914896684aa4fdba756d71",
+  "eventId": "018f4f2a-6a70-7b1c-8f6d-7a2f0d5a9c11",
+  "eventType": "order.paid"
+}

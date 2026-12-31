@@ -1,0 +1,4 @@
+{
+  "grantedScopes": ["orders:read"],
+  "requiredScope": "storage:kv"
+}

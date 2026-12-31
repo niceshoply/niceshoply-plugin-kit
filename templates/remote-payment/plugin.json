@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1",
+  "id": "__PLUGIN_ID__",
+  "name": "__PLUGIN_NAME__",
+  "description": "Remote App 支付沙箱适配器，演示创建、退款和事件回调",
+  "vendor": "__PLUGIN_VENDOR__",
+  "version": "1.0.0",
+  "license": "MIT",
+  "compatibility": { "niceshoply": ">=1.0.0 <2.0.0", "pluginApi": "1" },
+  "runtime": { "type": "remote", "entry": "https://app.example.com", "timeoutMs": 5000 },
+  "oauth": {
+    "authorizeUrl": "https://app.example.com/oauth/authorize",
+    "tokenUrl": "https://app.example.com/oauth/token",
+    "scopes": ["orders:read", "payment:provider", "webhooks:subscribe"]
+  },
+  "capabilities": ["orders:read", "payment:provider", "webhooks:subscribe"],
+  "webhooks": [{ "topic": "payment.succeeded", "eventVersion": "1", "path": "/webhooks/payment-succeeded" }],
+  "settingsSchema": { "type": "object", "properties": { "sandbox": { "type": "boolean", "default": true } }, "additionalProperties": false }
+}

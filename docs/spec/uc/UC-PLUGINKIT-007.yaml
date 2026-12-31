@@ -1,0 +1,18 @@
+id: UC-PLUGINKIT-007
+title: 模板场景覆盖非法 Manifest、权限拒绝与 Webhook 重放
+requirement: [REQ-PKIT-007]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - 每个模板包含 tests/scenarios.json 与独立测试 fixtures
+when:
+  - 对五个新生成工程执行扩展自检测试
+then:
+  - 五模板合法 Manifest 均通过且非法样例均被拒绝
+  - 未授权 scope 场景返回预期 403
+  - Remote 模板正确签名通过、重复事件 ID 被识别
+tests:
+  - path: niceshoply-plugin-kit/internal/testrunner/runner_test.go
+    name: TestTemplateScenariosAndFailureInjection
+    type: unit
+status: passing

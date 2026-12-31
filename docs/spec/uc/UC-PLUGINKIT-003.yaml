@@ -1,0 +1,19 @@
+id: UC-PLUGINKIT-003
+title: Mock 宿主记录安装并投递可验签 Webhook
+requirement: [REQ-PKIT-003]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - Remote Manifest 声明 OAuth 和 order.paid 订阅
+  - Mock 宿主与接收端均位于 loopback
+when:
+  - 调用 install、生命周期 enable 和 webhook 路由
+then:
+  - install 返回并记录一次性 code 与带 state 的回调 URL
+  - Webhook 请求头和原始信封可由 Remote Go SDK 验签、去重
+  - 未声明 topic 被拒绝
+tests:
+  - path: niceshoply-plugin-kit/internal/mockhost/server_test.go
+    name: TestMockHostLifecycleAndWebhook
+    type: unit
+status: passing

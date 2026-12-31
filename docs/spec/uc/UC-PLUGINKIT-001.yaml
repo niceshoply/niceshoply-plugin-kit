@@ -1,0 +1,19 @@
+id: UC-PLUGINKIT-001
+title: 五种模板可生成且拒绝覆盖非空目录
+requirement: [REQ-PKIT-001]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - 五种官方模板已内嵌 CLI
+  - 目标目录为空或不存在
+when:
+  - 分别执行 create 生成工程并再次写入同一目录
+then:
+  - 每个工程包含合法 plugin.json、示例源码、README 与自检场景
+  - 所有生成工程通过 validate
+  - 非空目标目录被拒绝且不覆盖已有文件
+tests:
+  - path: niceshoply-plugin-kit/internal/scaffold/scaffold_test.go
+    name: TestCreateAllTemplates
+    type: unit
+status: passing

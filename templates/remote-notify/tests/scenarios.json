@@ -1,0 +1,9 @@
+{
+  "scenarios": [
+    { "name": "manifest-valid", "kind": "manifest", "path": "plugin.json", "expectValid": true },
+    { "name": "manifest-invalid", "kind": "manifest", "path": "fixtures/invalid-manifest.json", "expectValid": false },
+    { "name": "webhook-valid", "kind": "webhook", "path": "fixtures/webhook-valid.json", "expectValid": true },
+    { "name": "webhook-replay", "kind": "webhook", "path": "fixtures/webhook-replay.json", "expectDuplicate": true },
+    { "name": "permission-denied", "kind": "permission", "path": "fixtures/permission-denied.json", "expectStatus": 403 }
+  ]
+}

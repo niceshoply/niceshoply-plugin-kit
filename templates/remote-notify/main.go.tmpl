@@ -1,0 +1,86 @@
+package main
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+var (
+	secret = getenv("NICESHOPLY_WEBHOOK_SECRET", "whsec_local_mock_do_not_use")
+	seen   = map[string]time.Time{}
+	mu     sync.Mutex
+)
+
+func main() {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { writeJSON(w, map[string]string{"status": "ok"}) })
+	mux.HandleFunc("GET /oauth/authorize", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, map[string]string{"status": "installed", "code": r.URL.Query().Get("code"), "state": r.URL.Query().Get("state")})
+	})
+	mux.HandleFunc("POST /webhooks/order-paid", webhook)
+	server := &http.Server{Addr: "127.0.0.1:" + getenv("PORT", "8080"), Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	log.Printf("remote notify listening on %s", server.Addr)
+	log.Fatal(server.ListenAndServe())
+}
+
+func webhook(w http.ResponseWriter, r *http.Request) {
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+	if err != nil {
+		http.Error(w, "invalid body", 400)
+		return
+	}
+	timestamp := r.Header.Get("X-NiceShoply-Timestamp")
+	ts, err := strconv.ParseInt(timestamp, 10, 64)
+	if err != nil || !validSignature(timestamp, r.Header.Get("X-NiceShoply-Signature"), body) || time.Since(time.Unix(ts, 0)) > 300*time.Second || time.Until(time.Unix(ts, 0)) > 300*time.Second {
+		http.Error(w, "invalid signature or timestamp", 401)
+		return
+	}
+	var envelope map[string]any
+	if json.Unmarshal(body, &envelope) != nil || envelope["id"] != r.Header.Get("X-NiceShoply-Event-Id") || envelope["type"] != r.Header.Get("X-NiceShoply-Event-Type") {
+		http.Error(w, "event header mismatch", 400)
+		return
+	}
+	eventID := r.Header.Get("X-NiceShoply-Event-Id")
+	mu.Lock()
+	_, duplicate := seen[eventID]
+	if !duplicate {
+		seen[eventID] = time.Now().Add(24 * time.Hour)
+	}
+	mu.Unlock()
+	writeJSON(w, map[string]any{"accepted": true, "duplicate": duplicate})
+}
+
+func validSignature(timestamp string, header string, body []byte) bool {
+	mac := hmac.New(sha256.New, []byte(secret))
+	_, _ = mac.Write([]byte(timestamp + "."))
+	_, _ = mac.Write(body)
+	expected := mac.Sum(nil)
+	for _, candidate := range strings.Split(header, ",") {
+		provided, err := hex.DecodeString(strings.TrimPrefix(strings.TrimSpace(candidate), "v1="))
+		if err == nil && hmac.Equal(provided, expected) {
+			return true
+		}
+	}
+	return false
+}
+
+func writeJSON(w http.ResponseWriter, value any) {
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(value)
+}
+func getenv(key, fallback string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return fallback
+}

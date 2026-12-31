@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1",
+  "id": "__PLUGIN_ID__",
+  "name": "__PLUGIN_NAME__",
+  "description": "本地隔离 Sidecar 支付方式过滤示例",
+  "vendor": "__PLUGIN_VENDOR__",
+  "version": "1.0.0",
+  "license": "MIT",
+  "compatibility": { "niceshoply": ">=1.0.0 <2.0.0", "pluginApi": "1" },
+  "runtime": {
+    "type": "sidecar",
+    "entry": "registry.example.com/niceshoply/sidecar-payment:1.0.0",
+    "healthcheck": "/healthz",
+    "timeoutMs": 3000,
+    "resources": { "cpu": 0.5, "memoryMb": 128, "maxConcurrency": 4 },
+    "network": ["api.sandbox.example.com"]
+  },
+  "capabilities": ["payment:provider"],
+  "hooks": [{ "name": "payment.filter", "mode": "sync", "timeoutMs": 300, "onFailure": "use_default" }]
+}

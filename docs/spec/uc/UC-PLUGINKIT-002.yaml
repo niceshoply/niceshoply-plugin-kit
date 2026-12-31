@@ -1,0 +1,18 @@
+id: UC-PLUGINKIT-002
+title: Manifest 非法声明产生字段路径错误并非零退出
+requirement: [REQ-PKIT-002]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - Plugin Manifest v1 Schema 与事件清单快照已内嵌
+when:
+  - 校验未知 capability、缺字段、非法 runtime/SemVer、OAuth 扩权、WASM 网络、非法主题槽位、未知事件和 Hook 权限不匹配等声明
+then:
+  - 所有非法用例均被拒绝
+  - 报告包含可定位的字段路径
+  - 合法五模板不被语义规则误拒绝
+tests:
+  - path: niceshoply-plugin-kit/internal/manifest/validator_test.go
+    name: TestValidateInvalidManifests
+    type: unit
+status: passing

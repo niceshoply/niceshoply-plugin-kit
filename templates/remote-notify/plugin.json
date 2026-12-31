@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1",
+  "id": "__PLUGIN_ID__",
+  "name": "__PLUGIN_NAME__",
+  "description": "订单支付事件经 HMAC 验签后发送到通知渠道",
+  "vendor": "__PLUGIN_VENDOR__",
+  "version": "1.0.0",
+  "license": "MIT",
+  "compatibility": { "niceshoply": ">=1.0.0 <2.0.0", "pluginApi": "1" },
+  "runtime": { "type": "remote", "entry": "https://app.example.com", "timeoutMs": 5000 },
+  "oauth": {
+    "authorizeUrl": "https://app.example.com/oauth/authorize",
+    "tokenUrl": "https://app.example.com/oauth/token",
+    "scopes": ["orders:read", "webhooks:subscribe", "storage:kv"]
+  },
+  "capabilities": ["orders:read", "webhooks:subscribe", "storage:kv"],
+  "webhooks": [{ "topic": "order.paid", "eventVersion": "1", "path": "/webhooks/order-paid" }],
+  "settingsSchema": {
+    "type": "object",
+    "properties": { "endpoint": { "type": "string", "format": "uri" } },
+    "required": ["endpoint"],
+    "additionalProperties": false
+  },
+  "data": { "kv": true, "objects": false, "disposition": "delete" }
+}

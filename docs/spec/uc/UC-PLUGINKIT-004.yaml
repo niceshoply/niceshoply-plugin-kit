@@ -1,0 +1,25 @@
+id: UC-PLUGINKIT-004
+title: Remote 与 Sidecar SDK 实现安全契约往返
+requirement: [REQ-PKIT-004]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - Webhook 签名密钥、原始事件体和 Sidecar 短期 token 已配置
+when:
+  - Go/Node 验证正确、篡改、过期和重复 Webhook
+  - Go Sidecar client 调用 Health/InvokeHook/DeliverEvent/Shutdown
+then:
+  - 正确签名通过且篡改/过期被拒绝
+  - 重放事件被识别且不重复执行副作用
+  - Sidecar 四种 RPC 正常往返，非法 token 返回 PERMISSION_DENIED
+tests:
+  - path: niceshoply-plugin-kit/sdk/remote-go/webhook_test.go
+    name: TestWebhookVerificationAndReplay
+    type: unit
+  - path: niceshoply-plugin-kit/sdk/sidecar-go/rpc_test.go
+    name: TestSidecarRPCRoundTrip
+    type: unit
+  - path: niceshoply-plugin-kit/sdk/remote-ts/webhook.test.js
+    name: verifyWebhookSignature accepts valid signatures and rejects tampering and replay
+    type: unit
+status: passing

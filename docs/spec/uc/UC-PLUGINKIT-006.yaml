@@ -1,0 +1,23 @@
+id: UC-PLUGINKIT-006
+title: 制品签名发布往返且篡改验签失败
+requirement: [REQ-PKIT-006]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - 由模板生成且校验通过的扩展工程
+  - 临时输出目录、Ed25519 密钥和本地 Registry
+when:
+  - 执行 create→validate→test→package→keygen→sign→verify→publish
+  - 在已签名 ZIP 后追加篡改字节再 verify
+then:
+  - 生成 ZIP、文件清单、checksum 和签名且原始制品验签通过
+  - 篡改制品验签失败
+  - Registry 复制制品并写入可解析的 index.json
+tests:
+  - path: niceshoply-plugin-kit/internal/cli/cli_test.go
+    name: TestArtifactRoundTripAndTamperRejection
+    type: integration
+  - path: niceshoply-plugin-kit/internal/cli/cli_test.go
+    name: TestPublishLocalRegistry
+    type: integration
+status: passing

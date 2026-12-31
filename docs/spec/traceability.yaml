@@ -1,3 +1,61 @@
-# UC ↔ 测试追踪表（niceshoply-plugin-kit；路径为工作区相对路径，由 make traceability 校验）
+# UC ↔ 测试追踪表（niceshoply-plugin-kit；路径为工作区相对路径）
 version: 1
-entries: []
+entries:
+  - uc: UC-PLUGINKIT-001
+    requirement: [REQ-PKIT-001]
+    tests:
+      - path: niceshoply-plugin-kit/internal/scaffold/scaffold_test.go
+        name: TestCreateAllTemplates
+        type: unit
+    status: passing
+  - uc: UC-PLUGINKIT-002
+    requirement: [REQ-PKIT-002]
+    tests:
+      - path: niceshoply-plugin-kit/internal/manifest/validator_test.go
+        name: TestValidateInvalidManifests
+        type: unit
+    status: passing
+  - uc: UC-PLUGINKIT-003
+    requirement: [REQ-PKIT-003]
+    tests:
+      - path: niceshoply-plugin-kit/internal/mockhost/server_test.go
+        name: TestMockHostLifecycleAndWebhook
+        type: unit
+    status: passing
+  - uc: UC-PLUGINKIT-004
+    requirement: [REQ-PKIT-004]
+    tests:
+      - path: niceshoply-plugin-kit/sdk/remote-go/webhook_test.go
+        name: TestWebhookVerificationAndReplay
+        type: unit
+      - path: niceshoply-plugin-kit/sdk/sidecar-go/rpc_test.go
+        name: TestSidecarRPCRoundTrip
+        type: unit
+      - path: niceshoply-plugin-kit/sdk/remote-ts/webhook.test.js
+        name: verifyWebhookSignature accepts valid signatures and rejects tampering and replay
+        type: unit
+    status: passing
+  - uc: UC-PLUGINKIT-005
+    requirement: [REQ-PKIT-005]
+    tests:
+      - path: niceshoply-plugin-kit/sdk/remote-ts/slot.test.js
+        name: requestSlotSessionToken validates origin and returns token
+        type: unit
+    status: passing
+  - uc: UC-PLUGINKIT-006
+    requirement: [REQ-PKIT-006]
+    tests:
+      - path: niceshoply-plugin-kit/internal/cli/cli_test.go
+        name: TestArtifactRoundTripAndTamperRejection
+        type: integration
+      - path: niceshoply-plugin-kit/internal/cli/cli_test.go
+        name: TestPublishLocalRegistry
+        type: integration
+    status: passing
+  - uc: UC-PLUGINKIT-007
+    requirement: [REQ-PKIT-007]
+    tests:
+      - path: niceshoply-plugin-kit/internal/testrunner/runner_test.go
+        name: TestTemplateScenariosAndFailureInjection
+        type: unit
+    status: passing

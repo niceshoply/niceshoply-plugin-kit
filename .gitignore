@@ -4,8 +4,16 @@
 node_modules/
 dist/
 build/
+bin/
 coverage/
 .next/
+target/
 *.tsbuildinfo
+*.zip
+*.tar.gz
+*.sig
+*.key
+*.pub
+module.wasm
 .DS_Store
 Thumbs.db

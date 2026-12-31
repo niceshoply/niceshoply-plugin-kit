@@ -1,0 +1,142 @@
+# NiceShoply 事件清单 v1
+# 载荷只做向后兼容变更：新增可选字段允许；删除/改名/改变类型/改变语义必须升级 data_version 或新建事件类型。
+schema: niceshoply-events/v1
+envelope: envelope.schema.json
+source: niceshoply
+events:
+  - type: order.created
+    data_version: 1
+    description: 订单已创建并预占库存（待支付）
+    subject: order/<orderId>
+    data_fields:
+      order_id: uuid
+      order_number: string
+      status: pending_payment
+      total: money
+      currency: string
+      items:
+        - sku_id: uuid
+          sku_code: string
+          quantity: integer
+          unit_price: money
+      idempotency_key: string
+  - type: order.paid
+    data_version: 1
+    description: 订单支付成功
+    subject: order/<orderId>
+    data_fields:
+      order_id: uuid
+      order_number: string
+      payment_id: uuid
+      paid_amount: money
+      paid_at: datetime
+  - type: order.cancelled
+    data_version: 1
+    description: 订单已取消（未支付取消释放库存，或已支付后进入退款流程）
+    subject: order/<orderId>
+    data_fields:
+      order_id: uuid
+      reason: string
+      cancelled_by: user|admin|system
+      cancelled_at: datetime
+  - type: order.completed
+    data_version: 1
+    description: 订单已完成（用户确认收货或自动完成）
+    subject: order/<orderId>
+    data_fields:
+      order_id: uuid
+      completed_at: datetime
+  - type: order.fulfillment_shipped
+    data_version: 1
+    description: 履约单已发货
+    subject: order/<orderId>
+    data_fields:
+      order_id: uuid
+      fulfillment_id: uuid
+      carrier: string
+      tracking_number: string
+      shipped_at: datetime
+  - type: payment.succeeded
+    data_version: 1
+    description: 支付交易成功入账
+    subject: payment/<paymentId>
+    data_fields:
+      payment_id: uuid
+      order_id: uuid
+      provider: string
+      external_txn_id: string
+      amount: money
+      succeeded_at: datetime
+  - type: payment.failed
+    data_version: 1
+    description: 支付失败
+    subject: payment/<paymentId>
+    data_fields:
+      payment_id: uuid
+      order_id: uuid
+      provider: string
+      reason: string
+      failed_at: datetime
+  - type: refund.succeeded
+    data_version: 1
+    description: 退款成功
+    subject: refund/<refundId>
+    data_fields:
+      refund_id: uuid
+      order_id: uuid
+      payment_id: uuid
+      amount: money
+      refunded_at: datetime
+  - type: product.changed
+    data_version: 1
+    description: 商品已创建或更新（供索引/缓存/Network 派生）
+    subject: product/<productId>
+    data_fields:
+      product_id: uuid
+      slug: string
+      status: draft|published|unpublished
+      changed_at: datetime
+  - type: product.unpublished
+    data_version: 1
+    description: 商品已下架
+    subject: product/<productId>
+    data_fields:
+      product_id: uuid
+      unpublished_at: datetime
+  - type: slug.changed
+    data_version: 1
+    description: 内容 slug 变更，生成单跳 301 重定向
+    subject: <entity_type>/<entityId>
+    data_fields:
+      entity_type: product|collection|page|article
+      entity_id: uuid
+      locale: string
+      old_slug: string
+      new_slug: string
+  - type: plugin.installed
+    data_version: 1
+    description: 扩展已安装（含授权完成）
+    subject: plugin/<pluginId>
+    data_fields:
+      plugin_id: string
+      version: string
+      runtime_type: remote|sidecar|wasm
+      capabilities: [string]
+  - type: plugin.enabled
+    data_version: 1
+    description: 扩展已启用
+    subject: plugin/<pluginId>
+    data_fields: { plugin_id: string, version: string }
+  - type: plugin.disabled
+    data_version: 1
+    description: 扩展已禁用（Kill Switch）
+    subject: plugin/<pluginId>
+    data_fields: { plugin_id: string, reason: string }
+  - type: theme.activated
+    data_version: 1
+    description: 主题已激活
+    subject: theme/<themeId>
+    data_fields:
+      theme_id: string
+      version: string
+      previous_version: string|null
