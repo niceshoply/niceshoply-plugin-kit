@@ -1,0 +1,47 @@
+name: 内部功能/改进请求（Feature Request）
+description: 内部提出 niceshoply-plugin-kit 的功能或改进建议；Contract/Manifest 变更需走 RFC/ADR
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库为**闭源（Proprietary）内部仓库**。涉及 Plugin Manifest v1 / 扩展契约 / 架构 / 安全边界的变更属于 RFC/ADR 范畴（见 `../niceshoply-shared/docs/03-AI开发规格包/06-跨仓库变更流程.md`）。安全漏洞请勿在此提交，按 [SECURITY.md](SECURITY.md) 私密报告。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 需求 / 痛点
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响范围
+      description: 受影响的 CLI 命令、SDK、模板、制品格式或下游产品
+    validations:
+      required: true
+  - type: dropdown
+    id: rfc
+    attributes:
+      label: 是否需要 RFC/ADR
+      options:
+        - "不需要（普通改进）"
+        - "需要（Manifest / 契约 / 架构 / 安全边界变更）"
+        - "不确定（请维护者评估）"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索现有 Issue，确认没有重复
+          required: true
+        - label: 本 Issue 不包含安全漏洞细节
+          required: true

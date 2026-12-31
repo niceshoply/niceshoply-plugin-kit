@@ -44,3 +44,10 @@ Rust/WASM 构建不在当前验证范围。完整规则、制品格式和限制�
 ## 许可证
 
 当前闭源（Proprietary），保留所有权利，暂不提供开源许可证；后续是否开源另行决定。
+
+## 贡献与治理
+
+- 参与贡献：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 安全披露：[SECURITY.md](SECURITY.md)（闭源内部仓库，仅限内部私密渠道）
+- 许可证：闭源（Proprietary，保留所有权利；见上文「许可证」）
+- 发布：发布检查清单与 SBOM/校验和/签名工具位于共享仓库 `niceshoply-shared/tools/release/`（`RELEASE_CHECKLIST.md`、`sbom.sh`、`checksums.sh`）。

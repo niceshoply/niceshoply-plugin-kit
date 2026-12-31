@@ -1,0 +1,62 @@
+name: 内部缺陷报告（Bug Report）
+description: 内部报告 niceshoply-plugin-kit（插件开发工具链）缺陷；安全漏洞请走私密渠道
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库为**闭源（Proprietary）内部仓库**。请确认：
+        - 这是可复现的功能缺陷，**不是安全漏洞**；安全漏洞请按 [SECURITY.md](SECURITY.md) 内部私密报告，禁止公开披露。
+        - 已搜索现有 Issue，确认没有重复。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 受影响范围
+      options:
+        - CLI（create / validate / test / package / keygen / sign / verify / publish / dev）
+        - Remote Go SDK / Sidecar Go SDK
+        - Remote TS SDK
+        - WASM Rust 探针
+        - 模板 / Mock 宿主
+        - 文档 / 构建 / 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / commit
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / 实际命令
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / 日志
+      description: 请先脱敏（勿包含私钥、密钥、Token、个人敏感数据）
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认这不是安全漏洞，且内容已脱敏
+          required: true
+        - label: 我已搜索现有 Issue，确认没有重复
+          required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞报告（内部私密渠道）
+    url: https://github.com/OWNER/niceshoply-plugin-kit/security/advisories/new
+    about: 闭源内部仓库：请勿公开披露安全细节，先阅读 SECURITY.md 并通过内部私密渠道报告。占位链接：启用前将 OWNER 替换为实际 GitHub 组织。
+  - name: 内部贡献流程（CONTRIBUTING）
+    url: https://github.com/OWNER/niceshoply-plugin-kit/blob/main/CONTRIBUTING.md
+    about: 必读 AI 规格包、任务卡流程、DCO/内部 CLA、本地测试命令与 PR 评审门禁。占位链接：启用前替换 OWNER。
+  - name: 规格与功能说明
+    url: https://github.com/OWNER/niceshoply-plugin-kit/blob/main/docs/spec/features/plugin-kit.md
+    about: Plugin Kit 功能规格、UC 卡与限制说明。占位链接：启用前替换 OWNER。
