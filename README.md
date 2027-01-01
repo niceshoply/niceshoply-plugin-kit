@@ -17,6 +17,7 @@ niceshoply-plugin-kit sign dist/com.example.notify-1.0.0.zip --key release.key
 niceshoply-plugin-kit verify dist/com.example.notify-1.0.0.zip --pub release.pub
 niceshoply-plugin-kit publish dist/com.example.notify-1.0.0.zip --registry registry
 niceshoply-plugin-kit dev my-notify --port 8787
+niceshoply-plugin-kit mcp
 ```
 
 模板：`remote-notify`、`remote-payment`、`sidecar-payment`、`admin-slot`、`wasm-fee`。目标目录必须为空。制品签名使用 Ed25519；私钥不得提交。
@@ -31,6 +32,25 @@ niceshoply-plugin-kit dev my-notify --port 8787
 - `GET /__mock/health`：健康检查。
 
 `dev --tunnel` 明确返回未实现错误（REQ-PKIT-009）。`publish` 仅操作本地目录，不执行网络发布。
+
+## MCP 服务
+
+`niceshoply-plugin-kit mcp` 在本地 stdio 上启动 MCP（Model Context Protocol）服务，供 AI 编程代理调用：stdin 每行一条 JSON-RPC 2.0 消息，stdout 每行一条响应，日志只写 stderr；无鉴权、无网络监听。
+
+- 协议版本：`2025-03-26`、`2025-06-18`、`2025-11-25`（`initialize` 回显受支持的请求版本，缺失或不受支持时返回 `2025-11-25`）。
+- 工具（9 个）：`list_templates`、`create_plugin`、`validate_plugin`、`test_plugin`、`package_plugin`、`sign_artifact`、`verify_artifact`、`publish_artifact`、`keygen`。本地写工具在开发者工作区内操作，不要求 `confirm` 参数。
+- 资源（2 个）：`plugin-kit://spec/manifest-schema`、`plugin-kit://docs/usage`。
+- 契约：`niceshoply-shared/contracts/mcp/niceshoply-plugin-kit-mcp-v1.yaml`（RFC-2027-012 §4.2.4）；完整说明见 `docs/spec/features/mcp-server.md`。
+
+接入示例（MCP stdio 客户端配置）：
+
+```json
+{
+  "mcpServers": {
+    "niceshoply-plugin-kit": { "command": "niceshoply-plugin-kit", "args": ["mcp"] }
+  }
+}
+```
 
 ## 验证
 

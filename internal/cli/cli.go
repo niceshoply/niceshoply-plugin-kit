@@ -7,18 +7,25 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"time"
 
 	"niceshoply-plugin-kit/internal/artifact"
+	"niceshoply-plugin-kit/internal/buildinfo"
 	"niceshoply-plugin-kit/internal/manifest"
+	"niceshoply-plugin-kit/internal/mcp"
 	"niceshoply-plugin-kit/internal/mockhost"
 	"niceshoply-plugin-kit/internal/scaffold"
 	"niceshoply-plugin-kit/internal/testrunner"
 )
 
-const Version = "0.1.0"
+// Version 是 CLI 版本号；与 MCP serverInfo.version 共用 buildinfo.Version。
+const Version = buildinfo.Version
+
+// stdin 是 mcp 子命令的输入流；测试可替换，生产环境为 os.Stdin。
+var stdin io.Reader = os.Stdin
 
 func Run(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
@@ -53,6 +60,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		err = runPublish(args[1:], stdout, stderr)
 	case "dev":
 		err = runDev(args[1:], stdout, stderr)
+	case "mcp":
+		err = runMCP(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "unknown command %q\n", args[0])
 		usage(stderr)
@@ -235,6 +244,18 @@ func runDev(args []string, stdout, stderr io.Writer) error {
 	return server.ListenAndServe()
 }
 
+func runMCP(args []string, stdout, stderr io.Writer) error {
+	_ = stderr
+	if len(args) > 0 {
+		if args[0] == "--help" || args[0] == "-h" {
+			fmt.Fprintln(stdout, "usage: mcp\n\n启动 stdio MCP 服务：stdin 每行一条 JSON-RPC 2.0 消息，stdout 每行一条响应，日志写 stderr。")
+			return nil
+		}
+		return fmt.Errorf("usage: mcp（不接受参数）")
+	}
+	return mcp.Serve(stdin, stdout, stderr)
+}
+
 func writeReport(writer io.Writer, value any) error {
 	encoder := json.NewEncoder(writer)
 	encoder.SetIndent("", "  ")
@@ -266,8 +287,10 @@ Usage:
   verify <artifact> --pub <pubKeyFile>
   publish <artifact> --registry <dir>
   dev <dir> [--port PORT] [--tunnel]
+  mcp
 
 Templates: `+strings.Join(scaffold.Names, ", ")+`
 
-dev --tunnel: 未配置隧道（REQ-PKIT-009 未实现）`)
+dev --tunnel: 未配置隧道（REQ-PKIT-009 未实现）
+mcp: 启动 stdio MCP 服务（逐行 JSON-RPC 2.0；9 个工具、2 个资源；日志只写 stderr）`)
 }

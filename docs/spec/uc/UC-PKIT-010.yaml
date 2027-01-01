@@ -1,0 +1,53 @@
+id: UC-PKIT-010
+title: Plugin Kit stdio MCP 服务提供 9 个工具与 2 个资源
+requirement: [REQ-PKIT-010]
+system: niceshoply-plugin-kit
+priority: P0
+given:
+  - plugin-kit mcp 以逐行 JSON-RPC 2.0 在 stdio 上提供本地 MCP 服务（日志只写 stderr）
+  - 服务端支持协议版本 2025-03-26、2025-06-18、2025-11-25，默认 2025-11-25
+when:
+  - 客户端依次执行 initialize、notifications/initialized、tools/list、tools/call、resources/list、resources/read
+  - 客户端在临时目录执行 create_plugin→validate_plugin→test_plugin→package_plugin→keygen→sign_artifact→verify_artifact→publish_artifact
+  - 客户端发送未知工具、未知参数、未知方法、批量数组、非法 JSON 或未知资源 URI
+then:
+  - initialize 回显受支持的请求版本，缺失或不受支持时返回 2025-11-25，并声明 tools/resources 能力与中文 instructions
+  - tools/list 返回与契约一致的 9 个工具定义（annotations 完整、inputSchema additionalProperties=false、不含 confirm）
+  - 工具调用复用既有包完成全链路；业务失败返回 isError:true 与 VALIDATION_FAILED/NOT_FOUND/INTERNAL_ERROR
+  - 协议错误返回 -32700/-32600/-32601/-32602/-32603；notifications/* 与空行无输出；stdout 仅输出 JSON
+  - 两个资源可读且内容正确，未知 URI 返回 -32602
+tests:
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestInitializeProtocolNegotiation
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestToolsListMatchesContract
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestToolsCallListTemplates
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestToolsCallWorkflowCreateValidateTestPackage
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestToolsCallSignVerifyPublishKeygen
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestToolsCallParamErrors
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestToolsCallBusinessErrors
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestJSONRPCErrorsAndNotifications
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestResourcesListAndRead
+    type: unit
+  - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+    name: TestServeFramingOnlyJSONOnStdout
+    type: unit
+  - path: niceshoply-plugin-kit/internal/cli/cli_test.go
+    name: TestMCPSubcommand
+    type: unit
+status: passing

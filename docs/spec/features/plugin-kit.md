@@ -1,11 +1,11 @@
 # 功能规格：Plugin Kit v0.1 扩展开发工具链
 
-- 需求 ID：`REQ-PKIT-001`～`REQ-PKIT-007`
+- 需求 ID：`REQ-PKIT-001`～`REQ-PKIT-007`、`REQ-PKIT-010`
 - 所属系统：`niceshoply-plugin-kit` / `niceshoply-plugin-kit/`
 - 状态：Verified（限本文列出的 v0.1 范围）
 - 版本：v0.1.0
-- 关联契约：Plugin Manifest v1、Events v1、Webhook Signature v1、Sidecar RPC v1、WASM ABI v1、Extension API v1
-- 关联 ADR/TASK：ADR-013、TASK-M2-03
+- 关联契约：Plugin Manifest v1、Events v1、Webhook Signature v1、Sidecar RPC v1、WASM ABI v1、Extension API v1、Plugin Kit MCP v1
+- 关联 ADR/TASK：ADR-013、TASK-M2-03、RFC-2027-012 §4.2.4
 
 ## 1. 目标与范围
 
@@ -29,6 +29,7 @@
 | `publish <artifact> --registry DIR` | 仅复制到本地目录并更新 `index.json` | 1 |
 | `dev <dir> [--port P]` | 启动 `127.0.0.1` Mock 宿主 | 1 |
 | `dev <dir> --tunnel` | 明确报“未配置隧道（REQ-PKIT-009 未实现）” | 1 |
+| `mcp` | 启动本地 stdio MCP 服务（逐行 JSON-RPC 2.0；9 个工具、2 个资源；详见 `mcp-server.md`） | 1 |
 
 `--help` 返回命令帮助；`--version` 返回 `0.1.0`。
 
@@ -72,3 +73,7 @@ ZIP 使用排序文件列表与固定时间戳；排除 `.git/node_modules/dist/
 3. Rust 构建、WASM 二进制验证和 wazero 资源隔离不在当前验证环境执行。
 4. Sidecar/WASM 生产 Supervisor、真实超时/崩溃隔离和远程 OAuth token 服务由主运行时负责；本仓库提供开发协议与 Mock。
 5. 内存事件去重仅用于开发；生产消费端必须使用共享持久存储并保留至少 24 小时。
+
+## 9. MCP 服务（REQ-PKIT-010）
+
+`plugin-kit mcp` 在本地 stdio 上提供 MCP（Model Context Protocol）服务（`internal/mcp`）：逐行 JSON-RPC 2.0，日志只写 stderr；协议版本 `2025-03-26`/`2025-06-18`/`2025-11-25`（默认 `2025-11-25`）；方法 `initialize`、`notifications/*`、`ping`、`tools/list`、`tools/call`、`resources/list`、`resources/read`；9 个工具（`list_templates`、`create_plugin`、`validate_plugin`、`test_plugin`、`package_plugin`、`sign_artifact`、`verify_artifact`、`publish_artifact`、`keygen`）与 2 个资源（`plugin-kit://spec/manifest-schema`、`plugin-kit://docs/usage`）与契约 `contracts/mcp/niceshoply-plugin-kit-mcp-v1.yaml` 逐字对齐；本地写工具按契约豁免 `confirm`。完整规则见 `mcp-server.md` 与 `UC-PKIT-010`。

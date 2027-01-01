@@ -1,4 +1,4 @@
-// spec: UC-PLUGINKIT-006
+// spec: UC-PLUGINKIT-006, UC-PKIT-010
 package cli
 
 import (
@@ -66,6 +66,45 @@ func TestTunnelLimitAndVersion(t *testing.T) {
 	code, stdout, _ := runCLI("--version")
 	if code != 0 || strings.TrimSpace(stdout) != "0.1.0" {
 		t.Fatalf("version: code=%d stdout=%s", code, stdout)
+	}
+}
+
+func TestMCPSubcommand(t *testing.T) {
+	// --help 必须列出 mcp 子命令，--version 行为保持不变。
+	code, stdout, _ := runCLI("--help")
+	if code != 0 || !strings.Contains(stdout, "\n  mcp\n") {
+		t.Fatalf("help 未列出 mcp: code=%d stdout=%s", code, stdout)
+	}
+	code, stdout, _ = runCLI("mcp", "--help")
+	if code != 0 || !strings.Contains(stdout, "usage: mcp") {
+		t.Fatalf("mcp --help: code=%d stdout=%s", code, stdout)
+	}
+	code, _, _ = runCLI("mcp", "--unknown")
+	if code != 1 {
+		t.Fatalf("mcp 未知参数应返回退出码 1，实际 %d", code)
+	}
+
+	// mcp 子命令通过 stdin/stdout 逐行 JSON-RPC 交互。
+	original := stdin
+	stdin = strings.NewReader("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n")
+	defer func() { stdin = original }()
+	code, stdout, stderr := runCLI("mcp")
+	if code != 0 {
+		t.Fatalf("mcp 退出码 = %d，stderr=%s", code, stderr)
+	}
+	lines := strings.Split(strings.TrimSpace(stdout), "\n")
+	if len(lines) != 1 {
+		t.Fatalf("mcp 响应行数 = %d，期望 1: %q", len(lines), stdout)
+	}
+	var resp map[string]any
+	if err := json.Unmarshal([]byte(lines[0]), &resp); err != nil {
+		t.Fatalf("mcp 响应不是合法 JSON: %v (%q)", err, lines[0])
+	}
+	if resp["jsonrpc"] != "2.0" || resp["id"] != float64(1) {
+		t.Fatalf("mcp ping 响应非法: %v", resp)
+	}
+	if result, ok := resp["result"].(map[string]any); !ok || len(result) != 0 {
+		t.Fatalf("mcp ping result 应为 {}: %v", resp["result"])
 	}
 }
 

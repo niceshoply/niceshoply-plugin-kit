@@ -23,6 +23,11 @@ var schemaJSON []byte
 //go:embed schema/niceshoply-events-v1.yaml
 var eventsYAML []byte
 
+// SchemaJSON 返回内嵌的 Plugin Manifest v1 JSON Schema 原文副本（供 MCP 资源等只读使用）。
+func SchemaJSON() []byte {
+	return append([]byte(nil), schemaJSON...)
+}
+
 type Manifest struct {
 	SchemaVersion  string           `json:"schemaVersion"`
 	ID             string           `json:"id"`
