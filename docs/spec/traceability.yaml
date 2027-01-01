@@ -59,3 +59,40 @@ entries:
         name: TestTemplateScenariosAndFailureInjection
         type: unit
     status: passing
+  - uc: UC-PKIT-010
+    requirement: [REQ-PKIT-010]
+    tests:
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestInitializeProtocolNegotiation
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestToolsListMatchesContract
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestToolsCallListTemplates
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestToolsCallWorkflowCreateValidateTestPackage
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestToolsCallSignVerifyPublishKeygen
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestToolsCallParamErrors
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestToolsCallBusinessErrors
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestJSONRPCErrorsAndNotifications
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestResourcesListAndRead
+        type: unit
+      - path: niceshoply-plugin-kit/internal/mcp/handler_test.go
+        name: TestServeFramingOnlyJSONOnStdout
+        type: unit
+      - path: niceshoply-plugin-kit/internal/cli/cli_test.go
+        name: TestMCPSubcommand
+        type: unit
+    status: passing
