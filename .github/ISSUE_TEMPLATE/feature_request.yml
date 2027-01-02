@@ -1,12 +1,12 @@
-name: 内部功能/改进请求（Feature Request）
-description: 内部提出 niceshoply-plugin-kit 的功能或改进建议；Contract/Manifest 变更需走 RFC/ADR
+name: 功能/改进请求（Feature Request）
+description: 提出 niceshoply-plugin-kit 的功能或改进建议；Contract/Manifest 变更需走 RFC/ADR
 title: "[Feature] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        本仓库为**闭源（Proprietary）内部仓库**。涉及 Plugin Manifest v1 / 扩展契约 / 架构 / 安全边界的变更属于 RFC/ADR 范畴（见 `../niceshoply-shared/docs/03-AI开发规格包/06-跨仓库变更流程.md`）。安全漏洞请勿在此提交，按 [SECURITY.md](SECURITY.md) 私密报告。
+        本仓库以 Apache License 2.0 开源。涉及 Plugin Manifest v1 / 扩展契约 / 架构 / 安全边界的变更属于 RFC/ADR 范畴（见 `../niceshoply-shared/docs/03-AI开发规格包/06-跨仓库变更流程.md`）。安全漏洞请勿在此提交，按 [SECURITY.md](SECURITY.md) 私密报告。
   - type: textarea
     id: problem
     attributes:

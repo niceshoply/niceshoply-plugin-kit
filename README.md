@@ -63,11 +63,11 @@ Rust/WASM 构建不在当前验证范围。完整规则、制品格式和限制�
 
 ## 许可证
 
-当前闭源（Proprietary），保留所有权利，暂不提供开源许可证；后续是否开源另行决定。
+本仓库以 [Apache License 2.0](LICENSE) 开源（Copyright 2026 NiceShoply）。可自由使用、修改、分发与自托管；分发或派生时请遵守 Apache-2.0 的版权与 NOTICE 要求。代码开源不代表可使用 NiceShoply 名称、Logo 或官方认证标识。
 
 ## 贡献与治理
 
 - 参与贡献：[CONTRIBUTING.md](CONTRIBUTING.md)
-- 安全披露：[SECURITY.md](SECURITY.md)（闭源内部仓库，仅限内部私密渠道）
-- 许可证：闭源（Proprietary，保留所有权利；见上文「许可证」）
+- 安全披露：[SECURITY.md](SECURITY.md)（请通过私密渠道报告漏洞）
+- 许可证：Apache-2.0（见 [LICENSE](LICENSE)）
 - 发布：发布检查清单与 SBOM/校验和/签名工具位于共享仓库 `niceshoply-shared/tools/release/`（`RELEASE_CHECKLIST.md`、`sbom.sh`、`checksums.sh`）。

@@ -1,6 +1,6 @@
-# 参与贡献 niceshoply-plugin-kit（CONTRIBUTING，内部）
+# 参与贡献 niceshoply-plugin-kit（CONTRIBUTING）
 
-> **仓库性质：闭源（Proprietary，保留所有权利，当前不对外公开；P-001，2026-12-31）。** 本仓库仅限项目内部人员与授权协作者参与；不得对外分发代码、文档或制品。外部/第三方协作者参与前须由项目负责人确认并签署内部 CLA/贡献者协议（见 §4）。
+> **许可证：Apache-2.0（见 [LICENSE](LICENSE)）。** 本仓库已开源，欢迎社区参与贡献；提交即按 Apache License 2.0 授权（见 §4、§7）。
 
 `niceshoply-plugin-kit` 是 NiceShoply 插件开发工具链 v0.1.0：Go CLI（`create/validate/test/package/keygen/sign/verify/publish/dev`）、Remote Go/Node SDK、Sidecar Go SDK、WASM Rust 探针、五个扩展模板和本地 Mock 宿主；遵循 Plugin Manifest v1 与 ADR-013。
 
@@ -42,11 +42,11 @@ node --test "sdk/remote-ts/webhook.test.js" "sdk/remote-ts/slot.test.js"
 - Rust/WASM 探针（`sdk/wasm-rust`）当前不在常规验证范围（见 `README.md`）；涉及 `wasm` 变更时需在 PR 中明确说明验证方式与未验证范围。
 - 依赖漏洞/密钥扫描按共享仓库基线执行：`bash ../niceshoply-shared/tools/security-scan.sh`（在共享仓库内运行 `make security`），CI/发布前补跑 `govulncheck`、`trivy`、`gitleaks`。
 
-## 4. DCO 与内部 CLA
+## 4. DCO 与许可
 
 - **DCO**：所有提交必须带 `Signed-off-by: Real Name <email>`（`git commit -s`），确认符合 [Developer Certificate of Origin 1.1](https://developercertificate.org/)。
-- **内部 CLA/版权归属**：内部贡献版权归项目权利人，按 Proprietary 内部许可管理；外部/承包/协作者须先由项目负责人确认并签署内部 CLA/贡献者协议（占位：联系人与协议文本由负责人补充）。
-- **来源合规**：禁止复制来源不明或许可证不兼容的代码/素材；禁止将本仓库代码复制到 Apache-2.0 仓库（`niceshoply`、`niceshoply-app`），除非版权人同意并调整许可。
+- **许可与版权**：根据 Apache License 2.0 第 5 条，你提交的任何贡献（PR、补丁、代码、文档、素材）视为按 **Apache-2.0** 授权，除非提交时明确另行声明且维护者书面接受；你确认对所提交内容拥有版权或合法授权（DCO）。
+- **来源合规**：禁止复制来源不明或许可证不兼容的代码/素材；不得将闭源仓库（`niceshoply-market`）的代码复制到本仓库。
 
 ## 5. PR、评审与门禁
 
@@ -59,17 +59,16 @@ node --test "sdk/remote-ts/webhook.test.js" "sdk/remote-ts/slot.test.js"
 ## 6. 代码风格与硬约束
 
 - **Go**：`gofmt`、`go vet`、`go test ./...` 通过；CLI 命令行为遵循 `docs/spec/features/plugin-kit.md` 与 UC 规格卡。
-- **TypeScript/JS SDK**：保持现有无构建依赖的纯 ESM 风格与 `node --test` 测试通过；`sdk/remote-ts/package.json` 为 `private: true` + `UNLICENSED`，不发布公共 npm。
+- **TypeScript/JS SDK**：保持现有无构建依赖的纯 ESM 风格与 `node --test` 测试通过；`sdk/remote-ts/package.json` 为 `private: true` + `Apache-2.0`，不发布公共 npm。
 - **安全约束**：制品签名使用 Ed25519，私钥不得提交/写入日志；Mock 宿主默认仅监听 loopback，`dev --tunnel` 明确返回未实现；`publish` 只操作本地目录，不做网络发布；校验规则不得为通过测试而放宽。
 - **边界**：不跨产品导入源码；不访问其它系统数据库；遵循 ADR-013（remote/sidecar/wasm 三层模型与扩展数据 API 边界）。
 - **禁止提交**：密钥、Token、私钥、真实个人数据、未脱敏日志、构建缓存/产物。
 
 ## 7. 许可证与版权声明
 
-- 本仓库当前**闭源（Proprietary，保留所有权利）**，不提供开源许可证；`sdk/remote-ts/package.json` 标记 `private: true` + `UNLICENSED`，不发布到公共 registry。
-- 未经项目负责人书面授权，不得对外复制、分发、再许可本仓库代码、模板或文档。
+- 本仓库以 [Apache License 2.0](LICENSE) 开源（Copyright 2026 NiceShoply）。可自由使用、修改、分发与自托管；分发或派生时请保留版权与 NOTICE 声明，并遵守 Apache-2.0 条款。`sdk/remote-ts/package.json` 标记 `private: true` + `Apache-2.0`，不发布到公共 registry。
 - 第三方依赖须与当前使用方式兼容，新增依赖须经评审并更新 `go.mod` / `go.sum`。
 
 ## 8. 安全披露
 
-请勿在公开渠道提交安全漏洞；内部报告渠道与响应流程见 [SECURITY.md](SECURITY.md)。
+请勿在公开渠道提交安全漏洞；私密报告渠道与响应流程见 [SECURITY.md](SECURITY.md)。

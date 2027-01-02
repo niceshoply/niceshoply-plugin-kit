@@ -35,7 +35,7 @@
 ## 检查清单
 
 - [ ] 提交包含 DCO `Signed-off-by`（`git commit -s`，Developer Certificate of Origin 1.1）
-- [ ] 我确认本贡献按仓库 Proprietary 许可归属项目权利人，未包含来源不明或许可不兼容的代码/资产
+- [ ] 我确认本次贡献按 Apache License 2.0 授权（与本仓库 LICENSE 一致），且有权提交所包含的代码/资产
 - [ ] 未提交私钥、密钥、Token、真实个人数据或未脱敏日志
 - [ ] 新增/修改行为有对应测试，未削弱既有断言；未手改契约/生成物
 - [ ] 未公开披露安全细节（安全报告见 `SECURITY.md`）

@@ -1,13 +1,13 @@
-name: 内部缺陷报告（Bug Report）
-description: 内部报告 niceshoply-plugin-kit（插件开发工具链）缺陷；安全漏洞请走私密渠道
+name: 缺陷报告（Bug Report）
+description: 报告 niceshoply-plugin-kit（插件开发工具链）缺陷；安全漏洞请走私密渠道
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        本仓库为**闭源（Proprietary）内部仓库**。请确认：
-        - 这是可复现的功能缺陷，**不是安全漏洞**；安全漏洞请按 [SECURITY.md](SECURITY.md) 内部私密报告，禁止公开披露。
+        本仓库以 Apache License 2.0 开源。请确认：
+        - 这是可复现的功能缺陷，**不是安全漏洞**；安全漏洞请按 [SECURITY.md](SECURITY.md) 私密报告，禁止公开披露。
         - 已搜索现有 Issue，确认没有重复。
   - type: dropdown
     id: area
